@@ -1,0 +1,217 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Earth Embankment Stability (Settlement + Bearing)</title><style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#18314c;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(115deg,#123354,#146778);color:white;padding:26px max(22px,calc((100vw - 1300px)/2))}header h1{margin:0;font-size:27px}header p{opacity:.85;margin-bottom:0}main{max-width:1340px;margin:auto;padding:22px}.layout{display:grid;grid-template-columns:360px 1fr;gap:18px}.card{background:white;border:1px solid #dce5ed;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px #1735540a}.card h2{font-size:17px;margin:0 0 16px;color:#125a75;border-bottom:2px solid #d7e9f0;padding-bottom:10px}.field{display:grid;grid-template-columns:1fr 120px;align-items:center;gap:10px;margin:10px 0;font-size:13px}.calculated-value{display:block;width:100%;border:1px solid #c9d6e1;border-radius:7px;padding:9px;background:#eef5f8;color:#125a75;font-weight:700;text-align:center}.field input,.field select{width:100%;border:1px solid #c9d6e1;border-radius:7px;padding:9px;font-size:13px;background:#fff}.field input:focus{outline:2px solid #62a9cc}.resultgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.result{border-radius:12px;padding:16px;border:1px solid #d7e4ee;background:#f7fbff}.resultgrid>.result:nth-child(2){background:#effaf2;border-color:#a9d8b6}.resultgrid>.result:nth-child(2) h3{color:#176b3a}.resultgrid>.result:nth-child(2) .metric{border-bottom-color:#cce8d3}.resultgrid>.result:nth-child(3){background:#fff5e9;border-color:#eec79b}.resultgrid>.result:nth-child(3) h3{color:#a45b14}.resultgrid>.result:nth-child(3) .metric{border-bottom-color:#f0dec7}.result h3{margin:0 0 12px;font-size:15px;color:#154d70}.metric{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e1eaf1;padding:9px 0;font-size:12px}.metric strong{font-size:14px;white-space:nowrap}.drain-geometry{margin-top:14px;padding:12px;background:#f0f7fa;border:1px solid #cce1ea;border-radius:8px}.drain-geometry .metric{font-size:12px}.drain-geometry p{font-size:11px;line-height:1.5;margin:7px 0 0;color:#52687b}.assumption-note{font-size:10px;color:#52687b;font-style:italic;padding:4px 0 10px;line-height:1.4}.status{display:inline-block;font-size:12px;line-height:1.5;font-weight:700;border-radius:7px;padding:7px 12px;margin-top:12px}.pass{color:#13613b;background:#dff4e7}.fail{color:#9b2626;background:#ffe3e1}.plots{display:grid;grid-template-columns:1fr 1fr;gap:16px}.plot{width:100%;height:320px;border:1px solid #e2e8f0;border-radius:8px}.plot.wide{grid-column:1/-1}button{background:#17647f;color:white;border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:600}button:hover{background:#0e4863}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.note{font-size:12px;line-height:1.6;color:#52687b}.formula{background:#f0f6f9;padding:12px;border-radius:8px;font-size:12px;line-height:1.8}svg text{font-family:Segoe UI,Arial,sans-serif;fill:#52677b;font-size:11px}@media(max-width:1100px){.layout{grid-template-columns:1fr}.resultgrid{grid-template-columns:1fr}}@media(max-width:700px){.plots{grid-template-columns:1fr}.plot.wide{grid-column:auto}.field{grid-template-columns:1fr 115px}}@media print{header{color:#18314c;background:white}main{padding:0}.layout{display:block}.card{break-inside:avoid;box-shadow:none}.actions{display:none}.plots{display:block}.plot{margin-bottom:12px}.resultgrid{grid-template-columns:repeat(3,1fr)}}
+.methodology-summary{font-size:12px;line-height:1.65}.strength-methodology{margin-top:24px;padding-top:16px;border-top:2px solid #d7e9f0}.strength-methodology h2{font-size:16px;color:#125a75;margin:0 0 12px}.methodology-summary h3{font-size:13px;color:#125a75;margin:15px 0 7px}.methodology-summary p{margin:9px 0}.method-table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}.method-table th,.method-table td{border:1px solid #dce5ed;padding:7px 9px;text-align:left}.method-table th{background:#edf4f8}@media print{.methodology-summary{break-before:page;page-break-before:always}.methodology-summary .formula,.methodology-summary .method-table{break-inside:avoid}.strength-methodology{break-before:page;page-break-before:always}.strength-methodology h2{break-after:avoid;page-break-after:avoid}.methodology-summary{font-size:11px}.methodology-summary h3{margin:10px 0 5px}.methodology-summary .formula{padding:8px}.method-table th,.method-table td{padding:5px 7px}}.project-meta-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px}.project-meta-grid label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#40586c;font-weight:600}.project-meta-grid input{width:100%;min-width:0;border:1px solid #c9d6e1;border-radius:7px;padding:9px;font-size:13px;color:#18314c;background:white}@media(max-width:900px){.project-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.project-meta-grid{grid-template-columns:1fr}}@media print{.project-meta{break-inside:avoid;page-break-inside:avoid}.project-meta-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.project-meta-grid input{border:0;border-bottom:1px solid #cad5df;border-radius:0;padding:5px 0;color:#18314c}}@media print{
+/* Keep Chart 3 heading, SVG, and legend together in printed PDF. */
+.plots > .wide { break-inside: avoid !important; page-break-inside: avoid !important; }
+.plots > .wide h3 { break-after: avoid; page-break-after: avoid; }
+.plots > .wide svg { break-before: avoid; page-break-before: avoid; }
+/* Print sequence: project information, embankment inputs, then design criteria on page 1. */
+.layout>aside{display:flex;flex-direction:column}
+.layout>aside>.card:nth-child(1){order:1}
+.layout>aside>.card:nth-child(4){order:2;break-after:page;page-break-after:always}
+.layout>aside>.card:nth-child(2){order:3}
+.layout>aside>.card:nth-child(3){order:4}
+}
+@media print{.interpretation-print-group{break-inside:avoid!important;page-break-inside:avoid!important}.interpretation-print-group h3{break-after:avoid!important;page-break-after:avoid!important}.interpretation-print-group table{break-before:avoid!important;page-break-before:avoid!important}}
+.strength-gain-notes{margin-top:14px;padding-top:11px;border-top:1px solid #f0dec7;font-size:11px;line-height:1.55;color:#526174}.strength-gain-notes strong{display:block;font-weight:700;color:#8c4d17}.strength-gain-notes ul{margin:7px 0 0;padding-left:17px}.strength-gain-notes li{margin:0 0 7px;break-inside:avoid}.strength-gain-notes li:last-child{margin-bottom:0}@media print{.strength-gain-notes{font-size:10px;line-height:1.4}.strength-gain-notes li{margin-bottom:4px}}
+
+/* Keep the Design Results heading and all three result cards together in the PDF. */
+@media print {
+  .layout > article > section.card:first-child {
+    break-before: page !important;
+    page-break-before: always !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .layout > article > section.card:first-child > h2 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  .layout > article > section.card:first-child .resultgrid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .layout > article > section.card:first-child .result {
+    padding: 11px;
+  }
+  .layout > article > section.card:first-child .metric {
+    padding: 6px 0;
+  }
+  .layout > article > section.card:first-child .strength-gain-notes {
+    font-size: 9px;
+    line-height: 1.3;
+    margin-top: 8px;
+    padding-top: 7px;
+  }
+}
+</style></head><body><header><h1>Earth Embankment Stability (Settlement + Bearing)</h1><p>Interactive geotechnical design portal · Settlement · Wick drains · Undrained bearing capacity</p></header><main><div class="actions"><button onclick="window.print()">Print / Save PDF</button><button type="button" onclick="saveInputs()">Save As</button><button type="button" onclick="document.getElementById('reloadFile').click()">Reload Inputs</button><input type="file" id="reloadFile" accept=".json,application/json" style="display:none" onchange="reloadInputs(event)"></div><section class="card project-meta"><h2>Project Information</h2><div class="project-meta-grid"><label>Project Name<input id="metaProject" type="text" placeholder="Enter project name"></label><label>Project Number<input id="metaNumber" type="text" placeholder="Enter project number"></label><label>Client<input id="metaClient" type="text" placeholder="Enter client"></label><label>Project Location<input id="metaLocation" type="text" placeholder="Enter location"></label><label>Prepared By<input id="metaPrepared" type="text" placeholder="Name"></label><label>Checked By<input id="metaChecked" type="text" placeholder="Name"></label><label>Date<input id="metaDate" type="date"></label><label>Revision<input id="metaRevision" type="text" placeholder="e.g. A"></label></div></section><div class="layout"><aside>
+<section class="card"><h2>Embankment Input Parameters</h2><div id="embankment"></div></section>
+<section class="card"><h2>Foundation Soil Input Parameters</h2><div id="soil"></div></section>
+<section class="card"><h2>Ground Improvement Input Parameters</h2><div id="improvement"></div><div id="drainGeometry" class="drain-geometry"></div></section>
+<section class="card"><h2>Design Criteria</h2><div id="criteria"></div></section>
+</aside><article><section class="card"><h2>Design Results</h2><div class="resultgrid"><div class="result"><h3>1. Total Maximum Settlement Without Ground Improvement</h3><div id="without"></div></div><div class="result"><h3>2. Total Maximum Settlement With Ground Improvement</h3><div id="with"></div></div><div class="result"><h3>3. Embankment Bearing Capacity</h3><div id="bearing"></div></div></div></section><section class="card"><h2>Design Graphs</h2><div class="plots"><div><h3>1. Total Settlement vs Time</h3><svg class="plot" id="settlement" viewBox="0 0 560 390"></svg></div><div><h3>2. Rate of Consolidation vs Time</h3><svg class="plot" id="consolidation" viewBox="0 0 560 390"></svg></div><div class="wide"><h3>3. Bearing Capacity vs Embankment Height</h3><svg class="plot" id="capacity" viewBox="0 0 560 320"></svg></div></div></section><section class="card"><h2>Calculation Methodology and Assumptions</h2><div class="formula">Total maximum settlement (constrained modulus): S∞ = (γH + q) × H<sub>c</sub> / M<br>Total maximum settlement (Young’s modulus option): S∞ = (γH + q) × (1 − ν²) × H<sub>c</sub> / E<br>Vertical consolidation: T<sub>v</sub> = c<sub>v</sub>t / H<sub>dr</sub>², U<sub>v</sub> from Terzaghi average consolidation series<br>Radial consolidation: U<sub>h</sub> = 1 − exp(−8c<sub>h</sub>t/[D<sub>e</sub>²F(n)]), F(n) = ln(n) − 0.75, n = D<sub>e</sub>/d<sub>w</sub><br>Combined consolidation: U<sub>c</sub> = 1 − (1 − U<sub>v</sub>)(1 − U<sub>h</sub>)<br>Undrained shear strength: S<sub>ui</sub> = S<sub>u0</sub> + σ′<sub>vc</sub> × S × U<sub>c</sub><br>Critical-stage shear strength: S<sub>uc</sub> = S<sub>u</sub>(t<sub>critical</sub>), corresponding to the construction stage with maximum D/C (and its fill height)<br>Design bearing strength at critical stage: q<sub>dbs,c</sub> = 0.5 × 5.14 × S<sub>uc</sub> × 1.2<br>Construction-stage check: S<sub>u</sub>(t) = S<sub>u0</sub> + S × Σ[Δσ<sub>i</sub> U<sub>c,i</sub>(t)]; critical D/C = max[σ(t)/q<sub>dbs</sub>(t)] during embankment construction. The bearing compliance indicator is based on the maximum construction-stage D/C ratio (STABLE for D/C ≤ 1; Embankment Bearing Failure Likely for D/C > 1).</div></section><section class="card"><h2>References</h2><ol style="font-size:12px;line-height:1.8;padding-left:1.5rem"><li>Terzaghi, K., Peck, R.B. &amp; Mesri, G. (1996). <em>Soil Mechanics in Engineering Practice</em>, 3rd Edition. John Wiley &amp; Sons.</li><li>Terzaghi, K. (1943). <em>Theoretical Soil Mechanics</em>. John Wiley &amp; Sons.</li><li>Barron, R.A. (1948). <em>Consolidation of Fine-Grained Soils by Drain Wells</em>. Transactions of ASCE, Vol. 113, pp. 718–742.</li><li>Hansbo, S. (1981). <em>Consolidation of Fine-Grained Soils by Prefabricated Drains</em>. Proceedings of the 10th International Conference on Soil Mechanics and Foundation Engineering, Stockholm, Vol. 3, pp. 677–682.</li><li>Ladd, C.C. &amp; Foott, R. (1974). <em>New Design Procedure for Stability of Soft Clays</em>. Journal of the Geotechnical Engineering Division, ASCE, Vol. 100(GT7), pp. 763–786.</li><li>Mesri, G. (1975). <em>Discussion of “New Design Procedure for Stability of Soft Clays”</em>. Journal of the Geotechnical Engineering Division, ASCE, Vol. 101(4), pp. 409–412.</li><li>Ministry of Business, Innovation and Employment (MBIE) (2025). <em>New Zealand Building Code B1/VM2 – Geotechnical Design of Foundations</em>, 2nd Edition, 28 July 2025.</li></ol></section><section class="card methodology-summary" id="incremental-consolidation-summary"><h2>Incremental Loading Methodology – Consolidation Summary</h2>
+<p>The embankment load is assumed to increase linearly during construction, rather than being applied instantaneously. Each load increment starts consolidating from its application time. The same load increments and weighting factors are used for vertical, horizontal and combined consolidation.</p>
+<h3>1. Incremental embankment loading</h3><div class="formula">q<sub>total</sub> = γ<sub>fill</sub>H + q<sub>surcharge</sub><br>ΔS<sub>i</sub> = (Δq<sub>i</sub> / q<sub>total</sub>) × S<sub>∞</sub></div>
+<h3>2. Consolidation for each load increment</h3><div class="formula">Vertical: T<sub>v,i</sub> = c<sub>v</sub>(t − t<sub>i</sub>) / H<sub>dr</sub>²; U<sub>v,i</sub> from Terzaghi average consolidation theory<br>H<sub>dr</sub> = H<sub>c</sub>/2 (double drainage) or H<sub>c</sub> (single drainage)<br>Horizontal (wick drains): T<sub>h,i</sub> = c<sub>h</sub>(t − t<sub>i</sub>) / d<sub>e</sub>²<br>U<sub>h,i</sub> = 1 − exp[−8T<sub>h,i</sub> / F(n)]<br><strong>Combined: U<sub>c,i</sub> = 1 − (1 − U<sub>v,i</sub>)(1 − U<sub>h,i</sub>)</strong></div>
+<p>Here, t − t<sub>i</sub> is the elapsed time since increment i was applied. Smear and well resistance are neglected in the radial consolidation model.</p>
+<h3>3. Load-weighted consolidation</h3><div class="formula">Ū<sub>v</sub>(t) = Σ[ΔS<sub>i</sub> U<sub>v,i</sub>(t)] / ΣΔS<sub>i</sub><br>Ū<sub>h</sub>(t) = Σ[ΔS<sub>i</sub> U<sub>h,i</sub>(t)] / ΣΔS<sub>i</sub><br>Ū<sub>c</sub>(t) = Σ[ΔS<sub>i</sub> U<sub>c,i</sub>(t)] / ΣΔS<sub>i</sub><br><strong>Ū<sub>c</sub> ≥ max(Ū<sub>v</sub>, Ū<sub>h</sub>)</strong></div>
+<p>The combined load-weighted value is not necessarily equal to 1 − (1 − Ū<sub>v</sub>)(1 − Ū<sub>h</sub>), because consolidation is combined <em>before</em> averaging the increments.</p>
+<h3>4. Settlement and residual settlement</h3><div class="formula">Without wick drains: S(t) = S<sub>∞</sub> × Ū<sub>v</sub>(t)<br>With wick drains: S(t) = S<sub>∞</sub> × Ū<sub>c</sub>(t)<br>t<sub>p</sub> = construction duration + holding duration<br><strong>Residual settlement over 25 years = S(t<sub>p</sub> + 25 years) − S(t<sub>p</sub>)</strong></div>
+<div class="interpretation-print-group"><h3>5. Interpretation</h3><table class="method-table"><thead><tr><th>Parameter</th><th>Without wick drains</th><th>With wick drains</th></tr></thead><tbody><tr><td>Construction loading</td><td>Incremental</td><td>Incremental</td></tr><tr><td>Vertical consolidation</td><td>Load-weighted U<sub>v</sub></td><td>Load-weighted U<sub>v</sub></td></tr><tr><td>Horizontal consolidation</td><td>Not applicable</td><td>Load-weighted U<sub>h</sub></td></tr><tr><td>Combined consolidation</td><td>U<sub>c</sub> = U<sub>v</sub></td><td>Load-weighted U<sub>c</sub></td></tr><tr><td>Settlement prior to pavement</td><td>Based on U<sub>v</sub></td><td>Based on U<sub>c</sub></td></tr><tr><td>25-year residual settlement</td><td>Incremental superposition</td><td>Incremental superposition</td></tr></tbody></table></div>
+<p class="note">Engineering interpretation: Accounting for construction-stage consolidation and the holding period provides a more representative estimate of settlement prior to pavement construction than instantaneous full loading. The portal uses 90 midpoint increments during a nonzero construction period.</p>
+<div class="strength-methodology"><h2>Incremental Undrained Shear Strength Development and Bearing Assessment</h2>
+<p>The embankment construction load is divided into 90 equal pressure increments (for a nonzero construction duration). Each increment starts consolidating at its midpoint placement time. The calculation uses the same vertical and radial consolidation model adopted for settlement, with wick drains included and smear and well resistance neglected.</p>
+<h3>6. Incremental construction-stage shear strength</h3>
+<div class="formula">σ<sub>total</sub> = γ<sub>fill</sub>H + q<sub>surcharge</sub><br>Δσ<sub>i</sub> = σ<sub>total</sub>/N; N = 90 for nonzero construction duration<br>U<sub>c,i</sub>(t) = 1 − [1 − U<sub>v,i</sub>(t)][1 − U<sub>h,i</sub>(t)]<br>ΔS<sub>u,i</sub>(t) = S × Δσ<sub>i</sub> × U<sub>c,i</sub>(t)<br><strong>S<sub>u</sub>(t) = S<sub>u0</sub> + S × Σ[Δσ<sub>i</sub>U<sub>c,i</sub>(t)]</strong></div>
+<p>Here S<sub>u0</sub> is the initial undrained shear strength; S is the selected undrained shear strength ratio (0.22 for non-organic soil and 0.26 for organic soil); and t is elapsed time since the start of construction. Increments not yet placed contribute no strength gain. The model assumes the surcharge is introduced proportionally with the embankment loading.</p>
+<h3>7. Construction-stage bearing assessment</h3>
+<div class="formula">H(t) = H × t/T<sub>construction</sub> (during linear construction)<br>σ(t) = (γ<sub>fill</sub>H + q<sub>surcharge</sub>) × t/T<sub>construction</sub><br>q<sub>dbs</sub>(t) = 0.5 × 5.14 × 1.2 × S<sub>u</sub>(t)<br>D/C(t) = σ(t)/q<sub>dbs</sub>(t)<br><strong>(D/C)<sub>critical</sub> = max[D/C(t)] for construction stages</strong></div>
+<p>The portal checks 180 equally spaced construction-stage times for a nonzero construction duration. The governing stage is the one with the highest demand/capacity ratio, not necessarily the stage with the lowest shear strength. This avoids comparing the initial shear strength against the full embankment pressure before that pressure has been applied.</p>
+<h3>8. Critical shear strength and design bearing strength</h3>
+<div class="formula">t<sub>critical</sub> = time corresponding to max[D/C(t)]<br>H<sub>critical</sub> = fill height at t<sub>critical</sub><br><strong>S<sub>uc</sub> = S<sub>u</sub>(t<sub>critical</sub>)</strong><br><strong>q<sub>dbs,critical</sub> = 0.5 × 5.14 × 1.2 × S<sub>uc</sub></strong><br>S<sub>ui</sub> = S<sub>u0</sub> + S × σ<sub>total</sub> × Ū<sub>c</sub>(T<sub>construction</sub> + T<sub>holding</sub>)</div>
+<p>Result Card 3 reports S<sub>uc</sub> together with its corresponding fill height, the critical-stage design bearing strength, and the maximum construction-stage D/C. It separately reports S<sub>ui</sub> at the end of construction plus any holding time; S<sub>ui</sub> is not substituted for S<sub>uc</sub> in the critical bearing calculation.</p>
+<div class="interpretation-print-group"><h3>9. Bearing compliance interpretation</h3><table class="method-table"><thead><tr><th>Construction-stage D/C</th><th>Portal assessment</th><th>Basis</th></tr></thead><tbody><tr><td>D/C ≤ 1.0</td><td>STABLE</td><td>Stage demand does not exceed calculated design bearing strength</td></tr><tr><td>D/C &gt; 1.0</td><td>Embankment Bearing Failure Likely</td><td>Stage demand exceeds calculated design bearing strength</td></tr></tbody></table></div>
+<p class="note">Scope and limitations: This is the portal’s simplified undrained bearing check using an assumed strength-gain relationship and a fixed bearing factor. The displayed bearing capacity graph uses the critical-stage design bearing strength as a horizontal reference; the actual capacity changes with construction time. The assessment is not a substitute for a construction-stage slope/global stability assessment, lateral spreading, or project-specific verification of consolidation and strength gain.</p>
+</div></section></article></div></main>
+<script>
+const specs={embankment:[['fill','Embankment Fill Material Type','select','Granular fill',['Granular fill','Engineered fill','Rockfill','Other']],['gamma','Fill Unit Weight, γ (kN/m³)','number',20],['height','Embankment Height, H (m)','number',4],['q','Surface Surcharge, q (kPa)','number',10],['construction','Construction Time (months)','number',6],['holding','Holding Time (months)','number',6]],soil:[['organic','Foundation Soil Type','select','Non-organic',['Non-organic','Organic']],['su','Initial Undrained Shear Strength, Su₀ (kPa)','number',25],['strengthRatio','Undrained Shear Strength Ratio, S','calculated',0.22],['modulusType','Modulus Input Type','select','Constrained modulus, M',['Constrained modulus, M','Young’s modulus, E']],['M','Modulus Value (kPa)','number',3000],['nu','Poisson’s Ratio, ν','number',0.3],['thickness','Compressible Layer Thickness, H<sub>c</sub> (m)','number',8],['cv','Coefficient of Consolidation, c<sub>v</sub> (m²/year)','number',2],['drainage','Vertical Drainage Boundary','select','Double drainage',['Double drainage','Single drainage']]],improvement:[['type','Ground Improvement Type','select','Wick drains',['Wick drains']],['spacing','Wick Drain Spacing, S c/c (m)','number',1.5],['pattern','Drain Installation Pattern','select','Triangular',['Triangular','Square']],['width','Wick Drain Width (mm)','number',100],['depth','Wick Drain Thickness (mm)','number',4],['ratio','Horizontal / Vertical cv Ratio, ch/cv','number',2]],criteria:[['limit','25-Year Residual Settlement Limit (mm)','number',50],['years','Post-Pavement Assessment Period (years)','number',25]]};const defaults={};for(const [group,fields] of Object.entries(specs)){const el=document.getElementById(group);for(const [id,label,type,def,options] of fields){defaults[id]=def;let control=type==='calculated'?`<output id="${id}" class="calculated-value">${Number(def).toFixed(2)}</output>`:type==='select'?`<select id="${id}">${options.map(v=>`<option ${v===def?'selected':''}>${v}</option>`).join('')}</select>`:`<input id="${id}" type="number" value="${def}" min="0" step="any">`;el.insertAdjacentHTML('beforeend',`<label class="field"><span>${label}</span>${control}</label>`)}}document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',update));
+const val=id=>document.getElementById(id).type==='number'?Number(document.getElementById(id).value):document.getElementById(id).value;const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));const fmt=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('en-NZ',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';const mm=x=>fmt(x,1)+' mm';const pct=x=>fmt(100*x,1)+'%';
+function uv(t,cv,hd){if(t<=0)return 0;let tv=cv*t/(hd*hd),sum=0;for(let k=0;k<80;k++){let m=2*k+1;sum+=8/(Math.PI*Math.PI*m*m)*Math.exp(-(m*m*Math.PI*Math.PI/4)*tv)}return clamp(1-sum,0,1)}
+function getP(){let p={};for(const id of Object.keys(defaults))if(id!=='strengthRatio')p[id]=val(id);return p}
+function syncModulusUI(){const isE=val('modulusType')==='Young’s modulus, E';document.getElementById('nu').closest('label').style.display=isE?'':'none';document.getElementById('M').closest('label').querySelector('span').textContent=isE?'Young’s Modulus, E (kPa)':'Constrained Modulus, M (kPa)';return isE}
+function ultimateSettlement(p){const stress=p.gamma*p.height+p.q;return stress*p.thickness/p.M*(p.modulusType==='Young’s modulus, E'?(1-p.nu*p.nu):1)}
+function degree(t,p,improved){const hd=p.thickness/(p.drainage==='Double drainage'?2:1),v=uv(t,p.cv,hd);if(!improved)return {v,h:0,c:v};const de=(p.pattern==='Triangular'?1.05:1.13)*p.spacing;const dw=2*(p.width+p.depth)/(1000*Math.PI);const n=de/dw;const f=Math.log(n)-0.75;let h=(de>dw&&f>0)?1-Math.exp(-8*p.cv*p.ratio*t/(de*de*f)):0;h=clamp(h,0,1);return {v,h,c:1-(1-v)*(1-h)}}
+// Apply identical construction load increments to vertical, radial and combined consolidation.
+// Each combined increment obeys Uc,i = 1 - (1-Uv,i)(1-Uh,i).
+function weightedDegrees(t,p){if(t<=0)return {v:0,h:0,c:0};const duration=p.construction/12,steps=duration>0?90:1;let v=0,h=0,c=0;for(let i=0;i<steps;i++){const tau=duration>0?duration*(i+.5)/steps:0;if(t<=tau)continue;const z=degree(t-tau,p,true);v+=z.v/steps;h+=z.h/steps;c+=z.c/steps;}return {v:clamp(v,0,1),h:clamp(h,0,1),c:clamp(c,0,1)};}
+// Construction-stage strength gain: each pressure increment consolidates from its own placement time.
+// Evaluate the demand/capacity envelope during construction, rather than only after holding.
+function criticalBearingStage(p){
+ const totalStress=p.gamma*p.height+p.q, S=p.organic==='Organic'?0.26:0.22;
+ const factor=0.5*5.14*1.2, duration=p.construction/12;
+ const increments=duration>0?90:1, stages=duration>0?180:1;
+ let critical=null;
+ for(let j=1;j<=stages;j++){
+  const fraction=j/stages, time=duration*fraction;
+  const applied=totalStress*fraction;
+  let gainStress=0;
+  for(let i=0;i<increments;i++){
+   const placement=duration>0?duration*(i+0.5)/increments:0;
+   if(placement>time)continue;
+   const z=degree(Math.max(0,time-placement),p,true);
+   gainStress+=(totalStress/increments)*z.c;
+  }
+  const su=p.su+S*gainStress, capacity=factor*su, dc=capacity>0?applied/capacity:Infinity;
+  const stage={timeMonths:time*12,height:p.height*fraction,stress:applied,su,capacity,dc};
+  if(!critical||dc>critical.dc)critical=stage;
+ }
+ return critical;
+}
+function settled(t,p,improved){const total=ultimateSettlement(p),z=weightedDegrees(t,p);return total*(improved?z.c:z.v)}
+function metric(name,value){return `<div class="metric"><span>${name}</span><strong>${value}</strong></div>`}function status(ok,yes,no){return `<span class="status ${ok?'pass':'fail'}">${ok?yes:no}</span>`}
+function plot(id,series,ymax,xmax,ylabel,verticalLines=[],reverseY=false,topMonths=false,markers=[],horizontalLines=[],annotations=null){const svg=document.getElementById(id),W=560,H=id==='capacity'?320:390,l=65,r=18,t=topMonths?57:20,b=id==='capacity'?64:125,w=W-l-r,h=H-t-b;let out=`<rect x="0" y="0" width="${W}" height="${H}" fill="white"/><defs><clipPath id="clip-${id}"><rect x="${l}" y="${t}" width="${w}" height="${h}"/></clipPath></defs>`;let ySteps=5;for(let i=0;i<=ySteps;i++){let yy=reverseY?t+i*h/ySteps:t+h-i*h/ySteps,yv=ymax*i/ySteps;out+=`<line x1="${l}" y1="${yy}" x2="${l+w}" y2="${yy}" stroke="#e3ebf1"/><text x="${l-9}" y="${yy+4}" text-anchor="end">${id==='capacity'||id==='settlement'?Math.round(yv):fmt(yv,1)}</text>`}let ticks=id==='capacity'?Array.from({length:16},(_,i)=>i*2):topMonths?Array.from({length:16},(_,i)=>i*24):Array.from({length:6},(_,i)=>xmax*i/5);for(let value of ticks){let xx=l+value/xmax*w;out+=`<line x1="${xx}" y1="${t}" x2="${xx}" y2="${t+h}" stroke="#eef1f4"/><text x="${xx}" y="${id==='capacity'?t+h+19:(topMonths?t-10:t+h+19)}" font-size="${topMonths?9:11}" text-anchor="middle">${id==='capacity'?value:topMonths?value:fmt(value,1)}</text>`}if(topMonths&&id!=='capacity')out+=`<line x1="${l}" y1="${t}" x2="${l+w}" y2="${t}" stroke="#6b8495"/><text x="${l+w/2}" y="14" text-anchor="middle" font-weight="600">${id==='capacity'?'':'Time since construction starts (months)'}</text>`;for(const line of horizontalLines){if(line.y<0||line.y>ymax)continue;let yy=reverseY?t+line.y/ymax*h:t+h-line.y/ymax*h;out+=`<line x1="${l}" y1="${yy}" x2="${l+w}" y2="${yy}" stroke="${line.color||'#d23b4b'}" stroke-width="1.8" stroke-dasharray="7 4"/><rect x="${l+w-160}" y="${Math.max(t+2,yy-19)}" width="155" height="16" rx="3" fill="white" fill-opacity=".9"/><text x="${l+w-157}" y="${Math.max(t+14,yy-7)}" font-size="10" fill="${line.color||'#d23b4b'}">${line.label}</text>`}for(const line of verticalLines){let x=l+line.x/xmax*w;if(x>=l&&x<=l+w)out+=`<line x1="${x}" y1="${t}" x2="${x}" y2="${t+h}" stroke="${line.color||'#888'}" stroke-dasharray="5 5"/>${line.label?`<text x="${Math.min(x+4,l+w-95)}" y="${t+13}">${line.label}</text>`:""}`}series.forEach((s,i)=>{let points=s.data.map(([x,y])=>`${l+x/xmax*w},${reverseY?t+clamp(y/ymax,0,1)*h:t+h-(id==='capacity'?y/ymax:clamp(y/ymax,0,1))*h}`).join(' ');out+=`<polyline clip-path="url(#clip-${id})" fill="none" stroke="${s.color}" stroke-width="2.6" points="${points}"/>`;let lx=l+8+(i%2)*245,ly=id==='capacity'?t+18:t+h+103;out+=`<line x1="${lx}" y1="${ly}" x2="${lx+20}" y2="${ly}" stroke="${s.color}" stroke-width="3"/><text x="${lx+26}" y="${ly+4}">${s.name}</text>`});markers.forEach((m,i)=>{if(m.x<0||m.x>xmax)return;let x=l+m.x/xmax*w,y=reverseY?t+clamp(m.y/ymax,0,1)*h:t+h-clamp(m.y/ymax,0,1)*h;let tx=m.labelX??(l+105),ty=m.labelY??(t+55+i*36);out+=`<circle cx="${x}" cy="${y}" r="4.5" fill="white" stroke="${m.color}" stroke-width="2.6"/><text x="${Math.min(l+w-70,x+10)}" y="${Math.max(t+12,Math.min(t+h-5,y-9))}" fill="${m.color}" font-size="11" font-weight="600" paint-order="stroke" stroke="white" stroke-width="3">${m.label}</text>`});if(id==='settlement'&&annotations){
+  const x0=l+annotations.start/xmax*w, x1=l+annotations.end/xmax*w;
+  const y0=t+clamp(annotations.startSettlement/ymax,0,1)*h;
+  const y1=t+clamp(annotations.totalSettlement/ymax,0,1)*h;
+  out+=`<circle cx="${x1}" cy="${y1}" r="5" fill="white" stroke="#334155" stroke-width="2.5"/>`;
+  const totalLabel=`Total settlement: ${Math.round(annotations.totalSettlement)} mm`;
+  const labelX=Math.min(l+w-174,Math.max(l+160,x1-190));
+  const labelY=Math.min(t+h-12,Math.max(t+38,y1-12));
+  out+=`<rect x="${labelX}" y="${labelY-15}" width="171" height="22" rx="4" fill="white" stroke="#64748b"/><text x="${labelX+6}" y="${labelY}" fill="#334155" font-size="11" font-weight="600">${totalLabel}</text>`;
+  // Two horizontal residual-settlement lines trimmed to the exact milestone lines.
+  // Each arrow starts at its corresponding pavement-construction pointer
+  // and ends at the 25-year reference line.
+  const arrowEnd=l+300/xmax*w;
+  const residuals=[
+    {y:annotations.startSettlement,value:annotations.residual,color:'#df8443',offset:-32},
+    {y:annotations.startSettlementWith,value:annotations.residualWith,color:'#148c9d',offset:-43}
+  ];
+  out+=`<defs><marker id="arrow-orange-start" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8" fill="none" stroke="#df8443" stroke-width="1.5"/></marker><marker id="arrow-orange-end" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8 0 L1 4 L8 8" fill="none" stroke="#df8443" stroke-width="1.5"/></marker><marker id="arrow-teal-start" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8" fill="none" stroke="#148c9d" stroke-width="1.5"/></marker><marker id="arrow-teal-end" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8 0 L1 4 L8 8" fill="none" stroke="#148c9d" stroke-width="1.5"/></marker></defs>`;
+  residuals.forEach((a,i)=>{
+    const pointY=t+clamp(a.y/ymax,0,1)*h;
+    const arrowY=Math.max(t+30,Math.min(t+h-28,pointY+a.offset));
+    const marker=i===0?'arrow-orange':'arrow-teal';
+    const startX=x0,endX=arrowEnd;
+    if(endX<=startX)return;
+    out+=`<path d="M${x0} ${pointY} L${x0} ${arrowY}" fill="none" stroke="${a.color}" stroke-width="1" stroke-dasharray="3 3"/>`;
+    out+=`<line x1="${startX}" y1="${arrowY}" x2="${endX}" y2="${arrowY}" stroke="${a.color}" stroke-width="1.7"/>`;
+    out+=`<text x="${(startX+endX)/2}" y="${arrowY-8}" text-anchor="middle" style="fill:${a.value>annotations.limit?'#dc2626':a.value<annotations.limit?'#15803d':'#b45309'};font-size:12px" font-weight="700" paint-order="stroke" stroke="white" stroke-width="3">Residual: ${a.value.toFixed(1)} mm ${a.value>annotations.limit?'>':a.value<annotations.limit?'<':'='} ${Number(annotations.limit).toFixed(0)} mm</text>`;
+  });
+}
+if(id!=='capacity'){
+  // Secondary bottom axis in years, aligned to the existing top axis in months.
+  out+=`<line x1="${l}" y1="${t+h+10}" x2="${l+w}" y2="${t+h+10}" stroke="#6b8495"/>`;
+  for(let year=0;year<=xmax/12;year+=2){const xx=l+(year*12/xmax)*w;out+=`<line x1="${xx}" y1="${t+h+10}" x2="${xx}" y2="${t+h+16}" stroke="#6b8495"/><text x="${xx}" y="${t+h+29}" font-size="10" text-anchor="middle">${year}</text>`;}
+  out+=`<text x="${l+w/2}" y="${t+h+48}" text-anchor="middle" font-weight="600">Time since construction starts (years)</text>`;
+}else{out+=`<text x="${l+w/2}" y="${t+h+42}" text-anchor="middle" font-weight="600">Embankment height (m)</text>`;}out+=`<text transform="translate(17 ${t+h/2}) rotate(-90)" text-anchor="middle">${ylabel}</text>`;svg.innerHTML=out}
+function roundedAxisMax(value){let target=Math.max(0,value)/5;if(target<=0)return 5;let power=Math.pow(10,Math.floor(Math.log10(target)));let fraction=target/power;let nice=[1,2,2.5,5,10].find(n=>n>=fraction-1e-10)||10;return 5*nice*power;}
+let exportRows=[];function update(){const isE=syncModulusUI();let p=getP();if(!(p.M>0&&(!isE||(p.nu>=0&&p.nu<0.5))&&p.thickness>0&&p.cv>0&&p.spacing>0&&p.width>0&&p.depth>0&&p.ratio>0&&p.years>0&&p.height>=0&&p.gamma>=0&&p.q>=0&&p.construction>=0&&p.holding>=0)){for(let id of ['without','with','bearing'])document.getElementById(id).textContent='Enter valid positive input parameters.';return}let end=(p.construction+p.holding)/12,after=end+p.years,ultimate=ultimateSettlement(p);let a=settled(end,p,false),b=settled(after,p,false),c=settled(end,p,true),d=settled(after,p,true);let u=weightedDegrees(end,p);let de=(p.pattern==='Triangular'?1.05:1.13)*p.spacing;
+let dw=2*(p.width+p.depth)/(1000*Math.PI);
+document.getElementById('drainGeometry').innerHTML='<strong style="font-size:13px;color:#125a75">Wick Drain Geometry – Calculated Results</strong>'+metric('Equivalent influence diameter, d<sub>e</sub>',fmt(de,3)+' m')+metric('Equivalent drain diameter, d<sub>w</sub>',fmt(dw,3)+' m')+'<p><b>d<sub>e</sub>:</b> Equivalent diameter of the soil influence zone surrounding each wick drain; d<sub>e</sub> = 1.05 × S for triangular spacing, or 1.13 × S for square spacing.</p><p><b>d<sub>w</sub>:</b> Equivalent circular diameter of the band-shaped wick drain, calculated from its width (w) and thickness (t): d<sub>w</sub> = 2(w + t)/π, with dimensions converted to metres.</p>';
+let noResidual=(b-a)*1000,yesResidual=(d-c)*1000;let effectiveUv=ultimate>0?a/ultimate:0,effectiveUc=ultimate>0?c/ultimate:0;document.getElementById('without').innerHTML=metric('Total settlement',Math.round(b*1000)+' mm')+metric('Vertical consolidation, U<sub>v</sub> (Prior to Pavement Construction)',pct(effectiveUv))+metric('Settlement Prior to Pavement Construction',mm(a*1000))+metric('Residual Settlement over '+p.years+' years',mm(noResidual))+status(noResidual<=p.limit,'PASS — Residual settlement less than Design Criteria','FAIL — Residual settlement more than Design Criteria');document.getElementById('with').innerHTML=metric('Total settlement',Math.round(d*1000)+' mm')+metric('Vertical consolidation, U<sub>v</sub> (Prior to Pavement Construction)',pct(effectiveUv))+metric('Horizontal consolidation, U<sub>h</sub> (Prior to Pavement Construction)',pct(u.h))+'<div class="assumption-note">WELL RESISTANCE AND SMEAR EFFECTS ARE IGNORED</div>'+metric('Combined consolidation, U<sub>c</sub> (Prior to Pavement Construction) = load-weighted [1 − (1 − U<sub>v,i</sub>)(1 − U<sub>h,i</sub>)]',pct(effectiveUc))+metric('Settlement Prior to Pavement Construction',mm(c*1000))+metric('Residual Settlement over '+p.years+' years',mm(yesResidual))+status(yesResidual<=p.limit,'PASS — Residual settlement less than Design Criteria','FAIL — Residual settlement more than Design Criteria');let stress=p.gamma*p.height+p.q,S=p.organic==='Organic'?.26:.22;s=document.getElementById('strengthRatio');s.textContent=S.toFixed(2);let critical=criticalBearingStage(p);let sui=p.su+stress*S*u.c, suc=critical.su, qdbs=critical.capacity, criticalDC=critical.dc;document.getElementById('bearing').innerHTML=metric('Initial shear strength, Su₀',fmt(p.su)+' kPa')+metric('Vertical pressure, σ′<sub>vc</sub><small style="display:block;font-size:11px;font-weight:400;color:#66788a;margin-top:3px">(1D consolidation pressure, no dissipation of pressure with depth)</small>',fmt(stress)+' kPa')+metric('Undrained shear strength ratio, S',fmt(S,2))+metric('Degree of consolidation, U',pct(u.c))+metric('Increased shear strength, S<sub>ui</sub> ('+(p.holding>0?'at end of construction + '+fmt(p.holding,2)+' month'+(p.holding===1?'':'s'):'at end of construction')+')',fmt(sui)+' kPa')+metric('Critical shear strength, S<sub>uc</sub> (at fill height '+fmt(critical.height,2)+' m)',fmt(suc)+' kPa')+metric('Design bearing strength, q<sub>dbs</sub> (based on S<sub>uc</sub>)',fmt(qdbs)+' kPa')+metric('Critical Demand / Capacity (D/C)',fmt(criticalDC,2))+status(criticalDC<=1,'STABLE','Embankment Bearing Failure Likely')+'<div class="strength-gain-notes"><strong>The following assumptions are made for the above strength gain:</strong><ul><li>It is assumed that the soil beneath the full embankment height (measured crest to crest) will experience full strength gain.</li><li>Between the crest and the toe of the embankment, the strength gain will be reduced to account for decreasing overburden stress.</li><li>The effectiveness of strength gain will be assessed by undertaking CPTs during construction and comparing CPT-derived shear strength prior to and during construction.</li></ul></div>';let seriesA=[],seriesB=[],seriesV=[],seriesH=[],seriesC=[];exportRows=[];for(let month=0;month<=360;month++){let t=month/12,z=settled(t,p,false)*1000,zz=settled(t,p,true)*1000;let wd=weightedDegrees(t,p),gv=wd.v,gh=wd.h,gc=wd.c;seriesA.push([month,z]);seriesB.push([month,zz]);seriesV.push([month,gv*100]);seriesH.push([month,gh*100]);seriesC.push([month,gc*100]);exportRows.push([month,z,zz,gv*100,gh*100,gc*100])}let pavementMonth=p.construction+p.holding,constructionMonth=p.construction;let markSettlement=[{x:pavementMonth,y:a*1000,color:'#df8443',label:mm(a*1000)},{x:pavementMonth,y:c*1000,color:'#148c9d',label:mm(c*1000)}];let markConsolidation=[{x:pavementMonth,y:effectiveUv*100,color:'#df8443',label:pct(effectiveUv)},{x:pavementMonth,y:u.h*100,color:'#148c9d',label:pct(u.h)}];let guides=[{x:pavementMonth,label:'Construction end (incl. holding)'},{x:300,label:'25 years',color:'#64748b'}];plot('settlement',[{name:'Without drains',data:seriesA,color:'#df8443'},{name:'With wick drains',data:seriesB,color:'#148c9d'}],roundedAxisMax(Math.max(ultimate*1000,...seriesA.map(v=>v[1]),...seriesB.map(v=>v[1]))),360,'Settlement (mm)',guides,true,true,markSettlement,[],{start:pavementMonth,end:Math.min(360,pavementMonth+p.years*12),startSettlement:a*1000,totalSettlement:b*1000,residual:noResidual,startSettlementWith:c*1000,residualWith:yesResidual,limit:p.limit});plot('consolidation',[{name:'Without drains',data:seriesV,color:'#df8443'},{name:'With wick drains (Uh)',data:seriesH,color:'#148c9d'}],100,360,'Consolidation (%)',[{x:pavementMonth,label:'Construction end (incl. holding)'},{x:300,label:'25 years',color:'#64748b'}],true,true,markConsolidation);let cap=[],load=[],hmax=30;for(let i=0;i<=100;i++){let h=hmax*i/100,st=p.gamma*h+p.q;cap.push([h,qdbs]);load.push([h,st])}let ymax=Math.max(50,Math.ceil(Math.max(qdbs,p.gamma*hmax+p.q)/50)*50);plot('capacity',[{name:'Critical-stage design bearing strength',data:cap,color:'#148c9d'},{name:'Embankment pressure',data:load,color:'#df8443'}],roundedAxisMax(Math.max(qdbs,p.gamma*hmax+p.q)),30,'Embankment pressure (kPa)',[{x:p.height,label:''}],false,true)}
+async function saveInputs(){
+ const inputs={};
+ for(const id of Object.keys(defaults)){
+  if(id==='strengthRatio')continue;
+  const el=document.getElementById(id);
+  if(el)inputs[id]=el.value;
+ }
+ const metadata={};
+ for(const id of ['metaProject','metaNumber','metaClient','metaLocation','metaPrepared','metaChecked','metaDate','metaRevision'])metadata[id]=document.getElementById(id).value;
+ const data={metadata,portal:'Earth Embankment Stability (Settlement + Bearing)',version:1,savedAt:new Date().toISOString(),inputs};
+ const content=JSON.stringify(data,null,2);
+ const suggestedName='embankment_stability_inputs.json';
+ // Native Save As dialog in browsers supporting the File System Access API.
+ if(typeof window.showSaveFilePicker==='function'){
+  try{
+   const handle=await window.showSaveFilePicker({suggestedName,types:[{description:'JSON input files',accept:{'application/json':['.json']}}]});
+   const writable=await handle.createWritable();
+   await writable.write(content);
+   await writable.close();
+  }catch(error){
+   if(error.name!=='AbortError')alert('Unable to save the file: '+error.message);
+  }
+  return;
+ }
+ // Fallback for browsers without native Save As support: ask for the file name.
+ const chosen=window.prompt('Save As – enter the JSON file name:',suggestedName);
+ if(chosen===null)return;
+ let filename=chosen.trim().replace(/[\\/:*?"<>|]/g,'_');
+ if(!filename)return;
+ if(!filename.toLowerCase().endsWith('.json'))filename+='.json';
+ const blob=new Blob([content],{type:'application/json'});
+ const url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download=filename;
+ document.body.appendChild(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function reloadInputs(event){
+ const picker=event.target,file=picker.files&&picker.files[0];
+ if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(!data||data.portal!=='Earth Embankment Stability (Settlement + Bearing)'||!data.inputs||typeof data.inputs!=='object'||Array.isArray(data.inputs))throw new Error('This is not a valid Earth Embankment Stability saved input file.');
+  if(data.metadata&&typeof data.metadata==='object'&&!Array.isArray(data.metadata)){
+   for(const id of ['metaProject','metaNumber','metaClient','metaLocation','metaPrepared','metaChecked','metaDate','metaRevision']){
+    if(typeof data.metadata[id]==='string')document.getElementById(id).value=data.metadata[id];
+   }
+  }
+  const entries=[];
+  for(const [id,value] of Object.entries(data.inputs)){
+   if(!(id in defaults)||id==='strengthRatio')continue;
+   const el=document.getElementById(id);
+   if(!el)continue;
+   if(typeof value!=='string'&&typeof value!=='number')throw new Error('Invalid input value: '+id);
+   const str=String(value);
+   if(el.tagName==='SELECT'&&!Array.from(el.options).some(option=>option.value===str))throw new Error('Unsupported selection: '+id);
+   if(el.type==='number'&&(str.trim()===''||!Number.isFinite(Number(str))))throw new Error('Invalid numeric input: '+id);
+   entries.push([el,str]);
+  }
+  if(!entries.length)throw new Error('No recognised inputs were found.');
+  for(const [el,value] of entries)el.value=value;
+  update();
+ }catch(err){alert('Unable to reload inputs: '+err.message)}
+ finally{picker.value='';}
+}
+update();
+</script></body></html>
